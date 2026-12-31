@@ -53,7 +53,7 @@ p{font-size:14px;margin:0;color:var(--sub)}
 <body>
 <main>
   <header>
-    <a class="brand" href="../"><img src="../leaf.svg" alt=""><span>杨林大学城 <i>3D 漫游</i></span></a>
+    <a class="brand" href="../"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+CjxyZWN0IGZpbGw9IiMxNDViNTEiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgcng9IjI0Ii8+CjxjaXJjbGUgY3g9IjQ5IiBjeT0iMjQiIHI9IjkiIGZpbGw9IiNmOGM1NzMiLz4KPHBhdGggZD0iTTEwIDQxIFEyNSAxMSA0MiA0MiBRNTMgMjggNzAgMzkgVjU4IFE1MyA1MyA0MCA2NCBRMjggNTQgMTAgNThaIiBmaWxsPSIjZmZmOWRlIi8+CjxwYXRoIGQ9Ik0xMiA0OCBRMjQgNDMgNDAgNTUgUTU0IDQ0IDY4IDQ4IE00MCA1NSBWNjQiIHN0cm9rZT0iIzE0NWI1MSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=" alt=""><span>杨林大学城 <i>3D 漫游</i></span></a>
     <a class="play" href="../">进入游戏<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
   </header>
   <video controls playsinline preload="metadata" poster="cover.jpg" aria-label="杨林大学城 3D 漫游实玩演示">
@@ -79,7 +79,7 @@ function mark(){
 film.addEventListener('loadedmetadata',mark)
 mark()
 for(const b of choices)b.onclick=()=>{
-  if(film.currentSrc.endsWith('/'+b.dataset.file))return
+  if(!film.error&&film.networkState!==3&&film.currentSrc.endsWith('/'+b.dataset.file))return
   const t=film.currentTime,playing=!film.paused
   film.src=b.dataset.file
   film.currentTime=t
