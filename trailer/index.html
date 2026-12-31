@@ -28,7 +28,7 @@ header{margin-bottom:clamp(16px,3.3vh,28px)}
 video{display:block;width:100%;aspect-ratio:16/9;border-radius:clamp(9px,1.7vw,20px);background:#000;box-shadow:0 18px 54px #00101266;outline:1px solid #d6ebde29}
 .meta{margin:23px 0 7px;gap:10px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(23px,3.7vw,36px);letter-spacing:-.025em}
-.links{gap:18px}
+.links{gap:18px;white-space:nowrap}
 .links button,.links a{font:inherit;font-size:14px;color:var(--sub);border:0;background:none;cursor:pointer;padding:10px 0}
 .links button[aria-pressed=true],.links a:hover,.links button:hover{color:var(--lime)}
 .links a{border-left:1px solid #93c7bc55;padding:0 0 0 18px}
@@ -40,6 +40,9 @@ p{font-size:14px;margin:0;color:var(--sub)}
  video{border-radius:0}
  .meta{gap:0;margin-top:21px}
  h1{width:100%}
+ .links{width:100%;gap:5px;justify-content:space-between}
+ .links a{padding-left:8px}
+ .links button,.links a{font-size:clamp(12px,3.6vw,14px)}
  p{font-size:13px}
 }
 @media(max-height:510px) and (orientation:landscape){
@@ -57,6 +60,7 @@ p{font-size:14px;margin:0;color:var(--sub)}
     <a class="play" href="../">进入游戏<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
   </header>
   <video controls playsinline preload="metadata" poster="cover.jpg" aria-label="杨林大学城 3D 漫游实玩演示">
+    <source src="yanglin-097-lite.mp4" media="(max-width: 480px)" type="video/mp4">
     <source src="yanglin-097-small.mp4" media="(max-width: 760px), (max-height: 510px)" type="video/mp4">
     <source src="yanglin-097.mp4" type="video/mp4">
     <a href="yanglin-097.mp4">下载实玩演示</a>
@@ -64,8 +68,9 @@ p{font-size:14px;margin:0;color:var(--sub)}
   <div class="meta">
     <h1>下课就出发！</h1>
     <div class="links" role="group" aria-label="视频清晰度">
-      <button data-file="yanglin-097-small.mp4">流畅 540p</button>
-      <button data-file="yanglin-097.mp4">高清 720p</button>
+      <button data-file="yanglin-097-lite.mp4" data-size="5.8">省流 360p</button>
+      <button data-file="yanglin-097-small.mp4" data-size="23">流畅 540p</button>
+      <button data-file="yanglin-097.mp4" data-size="44">高清 720p</button>
       <a href="yanglin-097.mp4" download="杨林大学城3D漫游-0.97-实玩演示.mp4">下载视频 ↓</a>
     </div>
   </div>
@@ -73,8 +78,17 @@ p{font-size:14px;margin:0;color:var(--sub)}
 </main>
 <script>
 const film=document.querySelector('video'),choices=document.querySelectorAll('[data-file]')
+const download=document.querySelector('[download]')
 function mark(){
-  for(const b of choices)b.setAttribute('aria-pressed',String(film.currentSrc.endsWith('/'+b.dataset.file)))
+  for(const b of choices){
+    const selected=film.currentSrc.endsWith('/'+b.dataset.file)
+    b.setAttribute('aria-pressed',String(selected))
+    if(selected){
+      download.href=b.dataset.file
+      download.download='杨林大学城3D漫游-0.97-'+b.textContent.slice(-4)+'.mp4'
+      download.textContent='下载 '+b.dataset.size+' MB'
+    }
+  }
 }
 film.addEventListener('loadedmetadata',mark)
 mark()
