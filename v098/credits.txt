@@ -1,0 +1,5 @@
+非官方游戏，人物、剧情、商家及价格均为虚构。
+路网 © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright
+改编路网数据库遵循 ODbL 1.0，坐标数据见 region.json。
+Three.js MIT · Lucide ISC / MIT · fflate MIT · meshoptimizer MIT
+Blender + Python 原创模型，OpenAI 音频生成工具制作游戏配乐，Web Audio 合成音效。

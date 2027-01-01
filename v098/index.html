@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#155b50">
+  <title>杨林大学城 3D 漫游</title>
+  <link rel="icon" href="./leaf.svg">
+  <link rel="stylesheet" href="./main.css?v=bce38984e5ae5a1a">
+</head>
+<body>
+<div id="loading">
+  <img src="./leaf.svg" width="76" height="76" alt="">
+  <h1>杨林大学城 <i>3D 漫游</i></h1>
+  <span id="loadtext">正在走进杨林大学城…</span><b></b>
+  <button id="retryLoad" hidden>重新加载</button>
+  <small>非官方校园游戏 · 场景为艺术化还原</small>
+</div>
+<main id="hud">
+  <div id="corner">
+    <button id="map" title="校园地图 (M)" aria-label="校园地图"><canvas id="mini" width="360" height="360"></canvas><span>N</span><i data-ico="expand"></i></button>
+    <section>
+      <div id="location"><div><b id="area">滇池学院</b><small id="place">南门外</small></div>
+      <button id="weather" aria-label="时间与天气" title="时间与天气 (T)"><i data-ico="sun"></i><span id="clock">14:30</span></button></div>
+    </section>
+  </div>
+  <nav>
+    <button id="life" class="pill"><i data-ico="life"></i>校园生活</button>
+    <button id="viewBtn" class="round" title="切换视角 (V)" aria-label="切换视角"><i data-ico="lens"></i></button>
+    <button id="settings" class="round" title="设置" aria-label="设置"><i data-ico="settings"></i></button>
+  </nav>
+  <div id="markers"></div>
+  <div id="navigation" hidden><button id="direction"></button><button id="cancel" aria-label="结束导航"><i data-ico="close"></i></button></div>
+  <div id="joystick"><em></em></div>
+  <div id="controls"><button id="interact" hidden></button><button id="travel" class="pill"></button>
+    <button id="dash" class="round" aria-label="奔跑"><i data-ico="run"></i></button></div>
+  <div id="help" hidden><span><kbd>WASD</kbd> 移动</span><span><i data-ico="mouse"></i> 拖动视角</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 互动</span></div>
+  <div id="credit">杨林大学城 3D 漫游　·　非官方体验版</div>
+</main>
+<div id="air" hidden>
+  <div id="searchbar"><label><i data-ico="search"></i><input id="search" placeholder="搜索楼名、老师、菜名、活动…" autocomplete="off"></label><button class="round" id="closeMap" aria-label="关闭地图"><i data-ico="close"></i></button></div>
+  <div id="results"></div><div id="pins"></div>
+  <section id="airControls"><button id="tilt" class="pill">倾斜航拍</button><button class="round" id="locate" aria-label="回到当前位置"><i data-ico="locate"></i></button><button class="round" id="zoomIn" aria-label="放大"><i data-ico="plus"></i></button><button class="round" id="zoomOut" aria-label="缩小"><i data-ico="minus"></i></button></section>
+  <div id="airHint">轻点地图选落点　·　拖动平移　·　滚轮或双指缩放</div>
+  <small id="attribution">© OpenStreetMap contributors · 艺术化场景，仅供游戏</small>
+</div>
+<div id="challenge" hidden></div>
+<div id="notice" role="status"></div>
+<div id="overlay" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <button id="close" class="round" aria-label="关闭" title="关闭 (Esc)"><i data-ico="close"></i></button>
+  <div id="kicker"></div><h2 id="heading"></h2>
+  <div id="content"></div>
+</section></div>
+<script>(()=>{var L={cast:[766252,"31d9573bb2559e37",["cast","cycle","courtyard"]],entrance:[38764,"8d2f52be04e24315"],engine:[394992,"be2d184a5ae8f6f5","be2d184a5ae8f6f55d82b763ee0accf0306d11680a7883133ebb7d786d04b310"],main:"60cd160b99e309a0"};var p=Uint8Array,I=Uint16Array,Tt=Int32Array,ut=new p([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),lt=new p([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Ct=new p([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),vt=function(t,r){for(var n=new I(31),a=0;a<31;++a)n[a]=r+=1<<t[a-1];for(var i=new Tt(n[30]),a=1;a<30;++a)for(var h=n[a];h<n[a+1];++h)i[h]=h-n[a]<<5|a;return{b:n,r:i}},ct=vt(ut,2),pt=ct.b,Ft=ct.r;pt[28]=258,Ft[258]=28;var gt=vt(lt,0),It=gt.b,$t=gt.r,Y=new I(32768);for(s=0;s<32768;++s)S=(s&43690)>>1|(s&21845)<<1,S=(S&52428)>>2|(S&13107)<<2,S=(S&61680)>>4|(S&3855)<<4,Y[s]=((S&65280)>>8|(S&255)<<8)>>1;var S,s,b=(function(t,r,n){for(var a=t.length,i=0,h=new I(r);i<a;++i)t[i]&&++h[t[i]-1];var u=new I(r);for(i=1;i<r;++i)u[i]=u[i-1]+h[i-1]<<1;var o;if(n){o=new I(1<<r);var d=15-r;for(i=0;i<a;++i)if(t[i])for(var v=i<<4|t[i],l=r-t[i],e=u[t[i]-1]++<<l,f=e|(1<<l)-1;e<=f;++e)o[Y[e]>>d]=v}else for(o=new I(a),i=0;i<a;++i)t[i]&&(o[i]=Y[u[t[i]-1]++]>>15-t[i]);return o}),O=new p(288);for(s=0;s<144;++s)O[s]=8;var s;for(s=144;s<256;++s)O[s]=9;var s;for(s=256;s<280;++s)O[s]=7;var s;for(s=280;s<288;++s)O[s]=8;var s,yt=new p(32);for(s=0;s<32;++s)yt[s]=5;var s;var Dt=b(O,9,1);var Et=b(yt,5,1),W=function(t){for(var r=t[0],n=1;n<t.length;++n)t[n]>r&&(r=t[n]);return r},m=function(t,r,n){var a=r/8|0;return(t[a]|t[a+1]<<8)>>(r&7)&n},V=function(t,r){var n=r/8|0;return(t[n]|t[n+1]<<8|t[n+2]<<16)>>(r&7)},Bt=function(t){return(t+7)/8|0},bt=function(t,r,n){return(r==null||r<0)&&(r=0),(n==null||n>t.length)&&(n=t.length),new p(t.subarray(r,n))};var Ot=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],x=function(t,r,n){var a=new Error(r||Ot[t]);if(a.code=t,Error.captureStackTrace&&Error.captureStackTrace(a,x),!n)throw a;return a},Zt=function(t,r,n,a){var i=t.length,h=a?a.length:0;if(!i||r.f&&!r.l)return n||new p(0);var u=!n,o=u||r.i!=2,d=r.i;u&&(n=new p(i*3));var v=function(st){var ft=n.length;if(st>ft){var ht=new p(Math.max(ft*2,st));ht.set(n),n=ht}},l=r.f||0,e=r.p||0,f=r.b||0,c=r.l,z=r.d,A=r.m,w=r.n,D=i*8;do{if(!c){l=m(t,e,1);var T=m(t,e+1,3);if(e+=3,T)if(T==1)c=Dt,z=Et,A=9,w=5;else if(T==2){var k=m(t,e,31)+257,_=m(t,e+10,15)+4,tt=k+m(t,e+5,31)+1;e+=14;for(var E=new p(tt),j=new p(19),y=0;y<_;++y)j[Ct[y]]=m(t,e+y*3,7);e+=_*3;for(var rt=W(j),dt=(1<<rt)-1,zt=b(j,rt,1),y=0;y<tt;){var nt=zt[m(t,e,dt)];e+=nt&15;var g=nt>>4;if(g<16)E[y++]=g;else{var C=0,Z=0;for(g==16?(Z=3+m(t,e,3),e+=2,C=E[y-1]):g==17?(Z=3+m(t,e,7),e+=3):g==18&&(Z=11+m(t,e,127),e+=7);Z--;)E[y++]=C}}var et=E.subarray(0,k),U=E.subarray(k);A=W(et),w=W(U),c=b(et,A,1),z=b(U,w,1)}else x(1);else{var g=Bt(e)+4,M=t[g-4]|t[g-3]<<8,P=g+M;if(P>i){d&&x(0);break}o&&v(f+M),n.set(t.subarray(g,P),f),r.b=f+=M,r.p=e=P*8,r.f=l;continue}if(e>D){d&&x(0);break}}o&&v(f+131072);for(var At=(1<<A)-1,St=(1<<w)-1,H=e;;H=e){var C=c[V(t,e)&At],F=C>>4;if(e+=C&15,e>D){d&&x(0);break}if(C||x(2),F<256)n[f++]=F;else if(F==256){H=e,c=null;break}else{var it=F-254;if(F>264){var y=F-257,B=ut[y];it=m(t,e,(1<<B)-1)+pt[y],e+=B}var $=z[V(t,e)&St],N=$>>4;$||x(3),e+=$&15;var U=It[N];if(N>3){var B=lt[N];U+=V(t,e)&(1<<B)-1,e+=B}if(e>D){d&&x(0);break}o&&v(f+131072);var at=f+it;if(f<U){var ot=h-U,Ut=Math.min(U,at);for(ot+f<0&&x(3);f<Ut;++f)n[f]=a[ot+f]}for(;f<at;++f)n[f]=n[f-U]}}r.l=c,r.p=H,r.b=f,r.f=l,c&&(l=1,r.m=A,r.d=z,r.n=w)}while(!l);return f!=n.length&&u?bt(n,0,f):n.subarray(0,f)};var Lt=new p(0);var Rt=function(t){(t[0]!=31||t[1]!=139||t[2]!=8)&&x(6,"invalid gzip data");var r=t[3],n=10;r&4&&(n+=(t[10]|t[11]<<8)+2);for(var a=(r>>3&1)+(r>>4&1);a>0;a-=!t[n++]);return n+(r&2)},qt=function(t){var r=t.length;return(t[r-4]|t[r-3]<<8|t[r-2]<<16|t[r-1]<<24)>>>0};function J(t,r){var n=Rt(t);return n+8>t.length&&x(6,"invalid gzip data"),Zt(t.subarray(n,-8),{i:2},r&&r.out||new p(qt(t)),r&&r.dictionary)}var Gt=typeof TextDecoder<"u"&&new TextDecoder,Pt=0;try{Gt.decode(Lt,{stream:!0}),Pt=1}catch{}var K="models",R;function kt(){return R||(R=new Promise((t,r)=>{let n=indexedDB.open("yanglin-models",1);n.onupgradeneeded=()=>n.result.createObjectStore(K),n.onerror=()=>r(n.error),n.onsuccess=()=>t(n.result)}).catch(()=>null),R)}async function wt(t,r){let n=await kt();if(n)return new Promise((a,i)=>{let h=n.transaction(K,r?"readwrite":"readonly"),u=h.objectStore(K),o=r?u.put(r,t):u.get(t);h.oncomplete=()=>a(o.result),h.onabort=()=>i(h.error)}).catch(()=>null)}var mt=new Map;function q(t,r,n){let a=document.getElementById("loading");if(a.hidden)return;mt.set(t,{bytes:r,total:n});let i=0,h=0;for(let u of mt.values())i+=u.bytes,h+=u.total;document.getElementById("loadtext").textContent=i===h?"\u6B63\u5728\u5E03\u7F6E\u6821\u56ED\u2026":"\u52A0\u8F7D\u8EAB\u8FB9\u7684\u8857\u533A\u3000"+(i/1e6).toFixed(2)+" / "+(h/1e6).toFixed(2)+" MB",a.style.setProperty("--loaded",100*i/h+"%")}async function Q(t,[r,n,a]){q(t,0,r);let i=document.getElementById("glb-"+t);if(i){let v=atob(i.textContent),l=new Uint8Array(v.length);for(let e=0;e<v.length;e++)l[e]=v.charCodeAt(e);return q(t,r,r),J(l).buffer}let h=await wt(t),u=new Uint8Array(r),o=0;h?.hash===n&&h.data instanceof Uint8Array&&h.data.length<=r&&(u.set(h.data),o=h.data.length,q(t,o,r));let d=()=>wt(t,{hash:n,data:u.slice(0,o)});for(let v=0;v<4;v++){let l,e=o<r;try{if(e){let c=new AbortController,z=()=>{clearTimeout(l),l=setTimeout(()=>c.abort(),15e3)};z();let A=o?{Range:"bytes="+o+"-"}:{},w=await fetch("assets/"+t+".bin?v="+n,{headers:A,signal:c.signal});if(!w.ok)throw Error(t+" HTTP "+w.status);if(w.status===206){if(!w.headers.get("Content-Range")?.startsWith("bytes "+o+"-"))throw o=0,Error("\u7EED\u4F20\u8D77\u70B9\u4E0D\u7B26")}else o=0;z();let D=w.body.getReader(),T=o;for(;;){let{done:g,value:M}=await D.read();if(g)break;if(z(),o+M.length>r)throw o=0,Error("\u6587\u4EF6\u7248\u672C\u4E0D\u5339\u914D");u.set(M,o),o+=M.length,q(t,o,r),o<r&&o-T>=98304&&(T=o,await d())}if(clearTimeout(l),o!==r)throw Error("\u4E0B\u8F7D\u672A\u5B8C\u6210")}if(t==="engine"){let c=new Uint8Array(await crypto.subtle.digest("SHA-256",u));if(Array.from(c,A=>A.toString(16).padStart(2,"0")).join("")!==a)throw Error("\u6E38\u620F\u6587\u4EF6\u6821\u9A8C\u5931\u8D25")}let f=J(u);if(t!=="engine"&&new DataView(f.buffer).getUint32(0,!0)!==1179937895)throw Error("\u6A21\u578B\u683C\u5F0F\u4E0D\u7B26");return e&&await d(),f.buffer}catch(f){if(clearTimeout(l),o===r&&(o=0),await d(),v===3)throw f;await new Promise(c=>setTimeout(c,450*2**v))}}}var G=L;window.ylStart={};function xt(t){let r=Q(t,G[t]);r.catch(()=>{}),window.ylStart[t]={hash:G[t][1],ready:r}}xt("cast");try{!new URLSearchParams(location.search).has("campus")&&!localStorage.getItem("yanglin:archive098:dcc:v1")&&xt("entrance")}catch{}function X(){let t=document.createElement("script");t.src="./main.js?v="+G.main,t.onerror=()=>{let r=document.getElementById("retryLoad");r.hidden=!1,r.onclick=()=>location.reload(),document.getElementById("loadtext").textContent="\u7F51\u7EDC\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"},document.body.append(t)}async function jt(){if(!window.crypto?.subtle)return X();let t;try{t=await Q("engine",G.engine)}catch{return X()}let r=document.createElement("script"),n=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));r.src=n,r.onload=()=>URL.revokeObjectURL(n),r.onerror=()=>{URL.revokeObjectURL(n),X()},document.body.append(r)}jt();})();
+</script>
+</body></html>
