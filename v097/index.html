@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#155b50">
+  <title>杨林大学城 3D 漫游</title>
+  <link rel="icon" href="./leaf.svg">
+  <link rel="stylesheet" href="./main.css?v=39c06350a17b0004">
+</head>
+<body>
+<div id="loading">
+  <img src="./leaf.svg" width="76" height="76" alt="">
+  <h1>杨林大学城 <i>3D 漫游</i></h1>
+  <span id="loadtext">正在走进杨林大学城…</span><b></b>
+  <small>非官方校园游戏 · 场景为艺术化还原</small>
+</div>
+<main id="hud">
+  <div id="corner">
+    <button id="map" title="校园地图 (M)" aria-label="校园地图"><canvas id="mini" width="360" height="360"></canvas><span>N</span><i data-ico="expand"></i></button>
+    <section>
+      <div id="location"><div><b id="area">滇池学院</b><small id="place">南门外</small></div>
+      <button id="weather" aria-label="时间与天气" title="时间与天气 (T)"><i data-ico="sun"></i><span id="clock">14:30</span></button></div>
+    </section>
+  </div>
+  <nav>
+    <button id="life" class="pill"><i data-ico="life"></i>校园生活</button>
+    <button id="viewBtn" class="round" title="切换视角 (V)" aria-label="切换视角"><i data-ico="lens"></i></button>
+    <button id="settings" class="round" title="设置" aria-label="设置"><i data-ico="settings"></i></button>
+  </nav>
+  <div id="markers"></div>
+  <div id="navigation" hidden><button id="direction"></button><button id="cancel" aria-label="结束导航"><i data-ico="close"></i></button></div>
+  <div id="joystick"><em></em></div>
+  <div id="controls"><button id="interact" hidden></button><button id="travel" class="pill"></button>
+    <button id="dash" class="round" aria-label="奔跑"><i data-ico="run"></i></button></div>
+  <div id="help" hidden><span><kbd>WASD</kbd> 移动</span><span><i data-ico="mouse"></i> 拖动视角</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 互动</span></div>
+  <div id="credit">杨林大学城 3D 漫游　·　非官方体验版</div>
+</main>
+<div id="air" hidden>
+  <div id="searchbar"><label><i data-ico="search"></i><input id="search" placeholder="搜索楼名、老师、菜名、活动…" autocomplete="off"></label><button class="round" id="closeMap" aria-label="关闭地图"><i data-ico="close"></i></button></div>
+  <div id="results"></div><div id="pins"></div>
+  <section id="airControls"><button id="tilt" class="pill">倾斜航拍</button><button class="round" id="locate" aria-label="回到当前位置"><i data-ico="locate"></i></button><button class="round" id="zoomIn" aria-label="放大"><i data-ico="plus"></i></button><button class="round" id="zoomOut" aria-label="缩小"><i data-ico="minus"></i></button></section>
+  <div id="airHint">轻点地图选落点　·　拖动平移　·　滚轮或双指缩放</div>
+  <small id="attribution">© OpenStreetMap contributors · 艺术化场景，仅供游戏</small>
+</div>
+<div id="challenge" hidden></div>
+<div id="notice" role="status"></div>
+<div id="overlay" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <button id="close" class="round" aria-label="关闭" title="关闭 (Esc)"><i data-ico="close"></i></button>
+  <div id="kicker"></div><h2 id="heading"></h2>
+  <div id="content"></div>
+</section></div>
+<script>(()=>{var b={cast:[606029,"1d5c54c2f68b0135",["cast","cycle","courtyard"]],entrance:[29311,"85ba3a6c9e7d5ebb"]};var g=Uint8Array,F=Uint16Array,Tr=Int32Array,sr=new g([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),fr=new g([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Ur=new g([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),hr=function(r,t){for(var n=new F(31),a=0;a<31;++a)n[a]=t+=1<<r[a-1];for(var e=new Tr(n[30]),a=1;a<30;++a)for(var h=n[a];h<n[a+1];++h)e[h]=h-n[a]<<5|a;return{b:n,r:e}},ur=hr(sr,2),lr=ur.b,Cr=ur.r;lr[28]=258,Cr[258]=28;var vr=hr(fr,0),Fr=vr.b,Hr=vr.r,V=new F(32768);for(s=0;s<32768;++s)d=(s&43690)>>1|(s&21845)<<1,d=(d&52428)>>2|(d&13107)<<2,d=(d&61680)>>4|(d&3855)<<4,V[s]=((d&65280)>>8|(d&255)<<8)>>1;var d,s,B=(function(r,t,n){for(var a=r.length,e=0,h=new F(t);e<a;++e)r[e]&&++h[r[e]-1];var o=new F(t);for(e=1;e<t;++e)o[e]=o[e-1]+h[e-1]<<1;var l;if(n){l=new F(1<<t);var v=15-t;for(e=0;e<a;++e)if(r[e])for(var p=e<<4|r[e],u=t-r[e],i=o[r[e]-1]++<<u,f=i|(1<<u)-1;i<=f;++i)l[V[i]>>v]=p}else for(l=new F(a),e=0;e<a;++e)r[e]&&(l[e]=V[o[r[e]-1]++]>>15-r[e]);return l}),Z=new g(288);for(s=0;s<144;++s)Z[s]=8;var s;for(s=144;s<256;++s)Z[s]=9;var s;for(s=256;s<280;++s)Z[s]=7;var s;for(s=280;s<288;++s)Z[s]=8;var s,cr=new g(32);for(s=0;s<32;++s)cr[s]=5;var s;var Dr=B(Z,9,1);var Ir=B(cr,5,1),N=function(r){for(var t=r[0],n=1;n<r.length;++n)r[n]>t&&(t=r[n]);return t},x=function(r,t,n){var a=t/8|0;return(r[a]|r[a+1]<<8)>>(t&7)&n},W=function(r,t){var n=t/8|0;return(r[n]|r[n+1]<<8|r[n+2]<<16)>>(t&7)},Er=function(r){return(r+7)/8|0},Br=function(r,t,n){return(t==null||t<0)&&(t=0),(n==null||n>r.length)&&(n=r.length),new g(r.subarray(t,n))};var Zr=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],z=function(r,t,n){var a=new Error(t||Zr[r]);if(a.code=r,Error.captureStackTrace&&Error.captureStackTrace(a,z),!n)throw a;return a},Or=function(r,t,n,a){var e=r.length,h=a?a.length:0;if(!e||t.f&&!t.l)return n||new g(0);var o=!n,l=o||t.i!=2,v=t.i;o&&(n=new g(e*3));var p=function(ir){var ar=n.length;if(ir>ar){var or=new g(Math.max(ar*2,ir));or.set(n),n=or}},u=t.f||0,i=t.p||0,f=t.b||0,w=t.l,M=t.d,m=t.m,S=t.n,T=e*8;do{if(!w){u=x(r,i,1);var D=x(r,i+1,3);if(i+=3,D)if(D==1)w=Dr,M=Ir,m=9,S=5;else if(D==2){var R=x(r,i,31)+257,K=x(r,i+10,15)+4,Q=R+x(r,i+5,31)+1;i+=14;for(var I=new g(Q),k=new g(19),y=0;y<K;++y)k[Ur[y]]=x(r,i+y*3,7);i+=K*3;for(var X=N(k),xr=(1<<X)-1,zr=B(k,X,1),y=0;y<Q;){var _=zr[x(r,i,xr)];i+=_&15;var c=_>>4;if(c<16)I[y++]=c;else{var U=0,O=0;for(c==16?(O=3+x(r,i,3),i+=2,U=I[y-1]):c==17?(O=3+x(r,i,7),i+=3):c==18&&(O=11+x(r,i,127),i+=7);O--;)I[y++]=U}}var rr=I.subarray(0,R),A=I.subarray(R);m=N(rr),S=N(A),w=B(rr,m,1),M=B(A,S,1)}else z(1);else{var c=Er(i)+4,P=r[c-4]|r[c-3]<<8,L=c+P;if(L>e){v&&z(0);break}l&&p(f+P),n.set(r.subarray(c,L),f),t.b=f+=P,t.p=i=L*8,t.f=u;continue}if(i>T){v&&z(0);break}}l&&p(f+131072);for(var dr=(1<<m)-1,Ar=(1<<S)-1,H=i;;H=i){var U=w[W(r,i)&dr],C=U>>4;if(i+=U&15,i>T){v&&z(0);break}if(U||z(2),C<256)n[f++]=C;else if(C==256){H=i,w=null;break}else{var tr=C-254;if(C>264){var y=C-257,E=sr[y];tr=x(r,i,(1<<E)-1)+lr[y],i+=E}var $=M[W(r,i)&Ar],j=$>>4;$||z(3),i+=$&15;var A=Fr[j];if(j>3){var E=fr[j];A+=W(r,i)&(1<<E)-1,i+=E}if(i>T){v&&z(0);break}l&&p(f+131072);var nr=f+tr;if(f<A){var er=h-A,Sr=Math.min(A,nr);for(er+f<0&&z(3);f<Sr;++f)n[f]=a[er+f]}for(;f<nr;++f)n[f]=n[f-A]}}t.l=w,t.p=H,t.b=f,t.f=u,w&&(u=1,t.m=m,t.d=M,t.n=S)}while(!u);return f!=n.length&&o?Br(n,0,f):n.subarray(0,f)};var br=new g(0);var qr=function(r){(r[0]!=31||r[1]!=139||r[2]!=8)&&z(6,"invalid gzip data");var t=r[3],n=10;t&4&&(n+=(r[10]|r[11]<<8)+2);for(var a=(t>>3&1)+(t>>4&1);a>0;a-=!r[n++]);return n+(t&2)},Gr=function(r){var t=r.length;return(r[t-4]|r[t-3]<<8|r[t-2]<<16|r[t-1]<<24)>>>0};function Y(r,t){var n=qr(r);return n+8>r.length&&z(6,"invalid gzip data"),Or(r.subarray(n,-8),{i:2},t&&t.out||new g(Gr(r)),t&&t.dictionary)}var Pr=typeof TextDecoder<"u"&&new TextDecoder,Lr=0;try{Pr.decode(br,{stream:!0}),Lr=1}catch{}var J="models",q;function Rr(){return q||(q=new Promise((r,t)=>{let n=indexedDB.open("yanglin-models",1);n.onupgradeneeded=()=>n.result.createObjectStore(J),n.onerror=()=>t(n.error),n.onsuccess=()=>r(n.result)}).catch(()=>null),q)}async function pr(r,t){let n=await Rr();if(n)return new Promise((a,e)=>{let h=n.transaction(J,t?"readwrite":"readonly"),o=h.objectStore(J),l=t?o.put(t,r):o.get(r);h.oncomplete=()=>a(l.result),h.onabort=()=>e(h.error)}).catch(()=>null)}var gr=new Map;function G(r,t,n){let a=document.getElementById("loading");if(a.hidden)return;gr.set(r,{bytes:t,total:n});let e=0,h=0;for(let o of gr.values())e+=o.bytes,h+=o.total;document.getElementById("loadtext").textContent=e===h?"\u6B63\u5728\u5E03\u7F6E\u6821\u56ED\u2026":"\u52A0\u8F7D\u8EAB\u8FB9\u7684\u8857\u533A\u3000"+(e/1e6).toFixed(2)+" / "+(h/1e6).toFixed(2)+" MB",a.style.setProperty("--loaded",100*e/h+"%")}async function yr(r,[t,n]){G(r,0,t);let a=document.getElementById("glb-"+r);if(a){let v=atob(a.textContent),p=new Uint8Array(v.length);for(let u=0;u<v.length;u++)p[u]=v.charCodeAt(u);return G(r,t,t),Y(p).buffer}let e=await pr(r),h=new Uint8Array(t),o=0;e?.hash===n&&e.data instanceof Uint8Array&&e.data.length<=t&&(h.set(e.data),o=e.data.length,G(r,o,t));let l=()=>pr(r,{hash:n,data:h.slice(0,o)});for(let v=0;v<4;v++){let p,u=o<t;try{if(u){let f=new AbortController,w=()=>{clearTimeout(p),p=setTimeout(()=>f.abort(),15e3)};w();let M=o?{Range:"bytes="+o+"-"}:{},m=await fetch("assets/"+r+".bin?v="+n,{headers:M,signal:f.signal});if(!m.ok)throw Error(r+" HTTP "+m.status);if(m.status===206){if(!m.headers.get("Content-Range")?.startsWith("bytes "+o+"-"))throw o=0,Error("\u7EED\u4F20\u8D77\u70B9\u4E0D\u7B26")}else o=0;w();let S=m.body.getReader(),T=o;for(;;){let{done:D,value:c}=await S.read();if(D)break;if(w(),o+c.length>t)throw o=0,Error("\u6A21\u578B\u7248\u672C\u4E0D\u5339\u914D");h.set(c,o),o+=c.length,G(r,o,t),o<t&&o-T>=98304&&(T=o,await l())}if(clearTimeout(p),o!==t)throw Error("\u4E0B\u8F7D\u672A\u5B8C\u6210")}let i=Y(h);if(new DataView(i.buffer).getUint32(0,!0)!==1179937895)throw Error("\u6A21\u578B\u683C\u5F0F\u4E0D\u7B26");return u&&await l(),i.buffer}catch(i){if(clearTimeout(p),o===t&&(o=0),await l(),v===3)throw i;await new Promise(f=>setTimeout(f,450*2**v))}}}var wr=b;window.ylStart={};function mr(r){let t=yr(r,wr[r]);t.catch(()=>{}),window.ylStart[r]={hash:wr[r][1],ready:t}}mr("cast");try{!new URLSearchParams(location.search).has("campus")&&!localStorage.getItem("yanglin:dcc:v1")&&mr("entrance")}catch{}})();
+</script>
+<script defer src="./main.js?v=50b5a194a86e48bf"></script>
+</body></html>
